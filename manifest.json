@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Techack Privacy Guard",
+  "version": "1.0",
+  "description": "Extensão para detectar conexões de terceiros, cookies, localStorage e técnicas de fingerprinting.",
+  "permissions": [
+    "webRequest",
+    "cookies",
+    "tabs",
+    "storage",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": ["background/background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Techack Privacy Guard"
+  },
+  "web_accessible_resources": [
+    "content/inject.js"
+  ]
+}

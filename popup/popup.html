@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Techack Privacy Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <div class="brand">
+          <h1>TECHACK</h1>
+          <span>PRIVACY GUARD</span>
+        </div>
+      </div>
+      <div class="status-badge" id="protection-status">
+        <span class="dot"></span>
+        ATIVO
+      </div>
+    </header>
+
+    <!-- Score Circular Card -->
+    <div class="score-card">
+      <div class="circle-container">
+        <svg class="score-ring" viewBox="0 0 100 100">
+          <circle class="score-ring-bg" cx="50" cy="50" r="42" />
+          <circle class="score-ring-fill" id="score-circle-fill" cx="50" cy="50" r="42" />
+        </svg>
+        <div class="score-text">
+          <span class="score-num" id="score-num">100</span>
+          <span class="score-label">Privacidade</span>
+        </div>
+      </div>
+      <div class="score-verdict">
+        <h2 id="score-title">Analisando página...</h2>
+        <p id="score-desc">Medindo ameaças e cookies no site atual.</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs Menu -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Geral
+      </button>
+      <button class="tab-btn" data-tab="connections">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        Rede
+      </button>
+      <button class="tab-btn" data-tab="storage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+        Cookies
+      </button>
+      <button class="tab-btn" data-tab="fingerprint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+        Identidade
+      </button>
+      <button class="tab-btn" data-tab="methodology">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        Info
+      </button>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="app-content">
+      
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-pane active" id="pane-overview">
+        <h3 class="section-title">Análise de Risco</h3>
+        <div class="metrics-grid">
+          <div class="metric-card" id="card-conn-threat">
+            <span class="metric-value" id="threat-conn-count">0</span>
+            <span class="metric-name">Domínios de Terceiros</span>
+          </div>
+          <div class="metric-card" id="card-cookies-threat">
+            <span class="metric-value" id="threat-cookie-count">0</span>
+            <span class="metric-name">Cookies Totais</span>
+          </div>
+          <div class="metric-card" id="card-storage-threat">
+            <span class="metric-value" id="threat-storage-count">0</span>
+            <span class="metric-name">Chaves Web Storage</span>
+          </div>
+          <div class="metric-card" id="card-fp-threat">
+            <span class="metric-value" id="threat-fp-count">0</span>
+            <span class="metric-name">Alertas de Fingerprint</span>
+          </div>
+        </div>
+
+        <div class="deductions-list">
+          <h4>Impacto na Pontuação</h4>
+          <div class="deduction-row">
+            <div class="deduction-label">
+              <span>Conexões Externas & Trackers</span>
+              <span class="deduct-points text-blue" id="deduct-conn">-0 pts</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-blue" id="bar-conn" style="width: 0%"></div></div>
+          </div>
+          <div class="deduction-row">
+            <div class="deduction-label">
+              <span>Cookies Rastreáveis</span>
+              <span class="deduct-points text-orange" id="deduct-cookies">-0 pts</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-orange" id="bar-cookies" style="width: 0%"></div></div>
+          </div>
+          <div class="deduction-row">
+            <div class="deduction-label">
+              <span>Armazenamento no Cliente</span>
+              <span class="deduct-points text-orange" id="deduct-storage">-0 pts</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-orange" id="bar-storage" style="width: 0%"></div></div>
+          </div>
+          <div class="deduction-row">
+            <div class="deduction-label">
+              <span>Ameaças de Supercookies (HSTS/ETag)</span>
+              <span class="deduct-points text-red" id="deduct-super">-0 pts</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-red" id="bar-super" style="width: 0%"></div></div>
+          </div>
+          <div class="deduction-row">
+            <div class="deduction-label">
+              <span>Fingerprinting de Dispositivo</span>
+              <span class="deduct-points text-red" id="deduct-fp">-0 pts</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-red" id="bar-fp" style="width: 0%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CONNECTIONS -->
+      <section class="tab-pane" id="pane-connections">
+        <div class="filter-header">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="conn-search" placeholder="Buscar domínio externo...">
+          </div>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="tracker">Rastreadores</button>
+          </div>
+        </div>
+        
+        <div class="connections-list-wrapper">
+          <ul class="connections-list" id="connections-list-ul">
+            <li class="list-empty">Nenhum domínio externo detectado.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: STORAGE & COOKIES -->
+      <section class="tab-pane" id="pane-storage">
+        <!-- Supercookie Banner Warnings -->
+        <div id="supercookie-alerts"></div>
+
+        <div class="cookies-summary">
+          <h4>Classificação de Cookies</h4>
+          <div class="cookies-grid">
+            <div class="cookie-stat">
+              <span class="stat-num" id="cookie-1st-party">0</span>
+              <span class="stat-lbl">Primeira Parte</span>
+            </div>
+            <div class="cookie-stat">
+              <span class="stat-num" id="cookie-3rd-party">0</span>
+              <span class="stat-lbl">Terceira Parte</span>
+            </div>
+            <div class="cookie-stat">
+              <span class="stat-num text-orange" id="cookie-persistent">0</span>
+              <span class="stat-lbl">Persistentes</span>
+            </div>
+            <div class="cookie-stat">
+              <span class="stat-num text-blue" id="cookie-session">0</span>
+              <span class="stat-lbl">Sessão</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="storage-section">
+          <h4>Web Storage API (localStorage / sessionStorage)</h4>
+          <div class="storage-list-wrapper" id="storage-list-div">
+            <p class="list-empty">Nenhum dado armazenado detectado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: FINGERPRINT -->
+      <section class="tab-pane" id="pane-fingerprint">
+        <div class="fp-warning-banner" id="fp-alert-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-alert"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <div class="banner-text">
+            <h5>Nenhum abuso de fingerprinting detectado</h5>
+            <p>O site atual não acessou APIs críticas de hardware para identificação única.</p>
+          </div>
+        </div>
+
+        <h4>Registro de Acessos a APIs</h4>
+        <div class="fp-logs-wrapper">
+          <ul class="fp-logs-list" id="fp-logs-ul">
+            <li class="list-empty">Nenhum acesso de API registrado para fingerprinting.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: METHODOLOGY -->
+      <section class="tab-pane" id="pane-methodology">
+        <h3 class="info-title">Sobre a Pontuação</h3>
+        <p class="info-p">O <strong>Privacy Score</strong> quantifica o nível de exposição à privacidade de uma página de 0 a 100 baseando-se em:</p>
+        
+        <ul class="methodology-points">
+          <li>
+            <strong class="text-blue">Conexões Externas (Max -20 / -30 pts):</strong> 
+            Dedução de 1 pt por domínio de terceira parte e 3 pts extras para rastreadores de anúncios conhecidos (ex: Google Analytics, Facebook Pixel).
+          </li>
+          <li>
+            <strong class="text-orange">Cookies de Rastreamento (Max -25 pts):</strong> 
+            Cookies de terceira parte persistentes são severamente penalizados (-2 pts) em relação aos de sessão (-1 pt) e primeira parte.
+          </li>
+          <li>
+            <strong class="text-orange">Armazenamento Local (Max -15 pts):</strong> 
+            A presença de chaves em <code>localStorage</code> (-0.5 pt) ou <code>sessionStorage</code> (-0.2 pt) indica armazenamento de estados pelo site.
+          </li>
+          <li>
+            <strong class="text-red">Supercookies (HSTS/ETag) (Max -20 pts):</strong> 
+            Identificação de cabeçalhos HSTS de terceiros ou ETags persistentes em requisições de terceiros geram grande dedução de 15 pts cada.
+          </li>
+          <li>
+            <strong class="text-red">Fingerprinting (Max -40 pts):</strong> 
+            A leitura oculta de APIs que revelam o hardware do usuário (Canvas -15 pts, WebGL -15 pts, Áudio -15 pts) com deduções extras (-25 pts) em caso de múltiplos acessos simultâneos.
+          </li>
+        </ul>
+
+        <div class="about-card">
+          <h5>Techack Privacy Guard v1.0</h5>
+          <p>Extensão desenvolvida para o curso de Tecnologias Hacker.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
